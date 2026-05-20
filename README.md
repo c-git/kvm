@@ -5,7 +5,23 @@
 
 ## General explanation
 
-This repo is a test area for me to explore working with the keyboard, mouse and screen in rust. I'm starting with linux as that's my daily driver and will branch out from there. The first version will need root access as I intend to use [evdev](https://docs.rs/evdev/latest/evdev/).
+This repo is a test area for me to explore working with the keyboard, mouse and screen in rust.
+I'm starting with linux as that's my daily driver and will branch out from there.
+The first version will need root access as I intend to use [evdev][evdev].
+
+## List of things to test / try
+
+- Keyboard
+  - [ ] Type some predefined text
+- Video / Screen
+  - [ ] Read the current state of the screen
+- Mouse
+  - [ ] Draw pattern using the mouse in paint
+- Other
+  - [ ] Copy over the examples from [evdev][evdev]
+  - [ ] Modify the examples to interact with the UI more
+  - [ ] Provide a convenient way to do async in egui
+  - [ ] query the device (using EVIOCG* ioctls) [Kernel Docs](https://www.kernel.org/doc/Documentation/input/event-codes.txt)
 
 ### Testing locally
 
@@ -36,3 +52,5 @@ this [issue](https://github.com/bevyengine/bevy/issues/2373) on [Bevy](https://b
 Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in the work by you, as defined in the Apache-2.0 license, shall
 be dual licensed as above, without any additional terms or conditions.
+
+[evdev]: https://docs.rs/evdev/latest/evdev/
