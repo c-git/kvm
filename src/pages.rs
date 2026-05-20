@@ -1,3 +1,4 @@
+#![expect(unused)] // TODO 1: Connect examples
 use egui_pages::{DisplayablePage, PageContainer, show_page};
 use strum::{EnumIter, IntoEnumIterator as _};
 
@@ -7,7 +8,18 @@ pub use self::{
 use crate::{DataShared, Permission};
 mod about;
 mod egui_settings;
+mod example_blink_keyboard_leds;
+mod example_evtest;
+mod example_evtest_nonblocking;
+mod example_evtest_tokio;
+mod example_force_feedback;
+mod example_virtual_ff;
+mod example_virtual_joystick;
+mod example_virtual_keyboard;
+mod example_virtual_mouse;
+mod example_virtual_touch_screen;
 mod log_viewer;
+mod pick_device;
 mod sample;
 
 mod private {

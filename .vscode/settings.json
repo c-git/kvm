@@ -1,9 +1,15 @@
 {
   "cSpell.words": [
+    "CLOEXEC",
+    "EAGAIN",
+    "epoll",
+    "EPOLLIN",
     "evdev",
     "EVIOCG",
+    "evtest",
     "fontconfig",
     "getrandom",
-    "ioctls"
+    "ioctls",
+    "NONBLOCK"
   ]
 }
