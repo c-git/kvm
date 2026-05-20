@@ -19,6 +19,7 @@ egui = "0.34.1"
 egui-helpers = { git = "https://github.com/wykies/crates", version = "0.2.0" }
 egui-pages = { git = "https://github.com/wykies/crates", version = "0.2.0" }
 egui_tracing = "0.3.0"
+evdev = { version = "0.13.2", features = ["device-test", "futures-core", "serde", "stream-trait", "tokio"] }
 ron = "0.12.1"
 serde = { version = "1.0.219", features = ["derive"] } # You only need serde if you want app persistence:
 strum = { version = "0.28.0", features = ["derive"] }
