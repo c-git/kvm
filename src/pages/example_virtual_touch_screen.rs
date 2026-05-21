@@ -1,3 +1,6 @@
+use crate::{DataShared, Permission, pages::private};
+use egui::Ui;
+use egui_pages::{DisplayablePage, displayable_page_common};
 use evdev::{
     uinput::VirtualDevice,
     {
@@ -6,6 +9,19 @@ use evdev::{
     },
 };
 use std::{thread::sleep, time::Duration};
+
+#[derive(Debug, serde::Serialize, serde::Deserialize, Default)]
+#[serde(default)]
+pub struct UiAbout {
+    is_open: bool,
+    page_unique_number: usize,
+}
+
+impl DisplayablePage<DataShared, Permission, private::Token> for UiAbout {
+    displayable_page_common!("About", &[], private::Token);
+
+    fn show(&mut self, ui: &mut Ui, _data_shared: &mut DataShared) {}
+}
 
 fn main() -> std::io::Result<()> {
     // Size of the touch screen

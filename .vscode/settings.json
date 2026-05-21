@@ -1,5 +1,6 @@
 {
   "cSpell.words": [
+    "CAPSL",
     "CLOEXEC",
     "EAGAIN",
     "epoll",
@@ -9,7 +10,11 @@
     "evtest",
     "fontconfig",
     "getrandom",
+    "HWHEEL",
     "ioctls",
-    "NONBLOCK"
+    "NONBLOCK",
+    "NUML",
+    "SCROLLL",
+    "uinput"
   ]
 }

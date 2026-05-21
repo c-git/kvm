@@ -1,8 +1,23 @@
+use super::pick_device;
+use crate::{DataShared, Permission, pages::private};
+use egui::Ui;
+use egui_pages::{DisplayablePage, displayable_page_common};
 use evdev::{
     EventSummary, FFEffectCode, FFEffectData, FFEffectKind, FFReplay, FFStatusCode, FFTrigger,
 };
 
-use super::pick_device;
+#[derive(Debug, serde::Serialize, serde::Deserialize, Default)]
+#[serde(default)]
+pub struct UiAbout {
+    is_open: bool,
+    page_unique_number: usize,
+}
+
+impl DisplayablePage<DataShared, Permission, private::Token> for UiAbout {
+    displayable_page_common!("About", &[], private::Token);
+
+    fn show(&mut self, ui: &mut Ui, _data_shared: &mut DataShared) {}
+}
 
 fn main() -> std::io::Result<()> {
     let mut d = pick_device::pick_device();

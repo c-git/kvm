@@ -1,10 +1,26 @@
 // Create a virtual mouse, just while this is running.
 // Generally this requires root.
 
-use evdev::{uinput::VirtualDevice, AttributeSet, EventType, InputEvent, RelativeAxisCode};
+use crate::{DataShared, Permission, pages::private};
+use MoveDirection::*;
+use egui::Ui;
+use egui_pages::{DisplayablePage, displayable_page_common};
+use evdev::{AttributeSet, EventType, InputEvent, RelativeAxisCode, uinput::VirtualDevice};
 use std::thread::sleep;
 use std::time::Duration;
-use MoveDirection::*;
+
+#[derive(Debug, serde::Serialize, serde::Deserialize, Default)]
+#[serde(default)]
+pub struct UiExampleVirtualMouse {
+    is_open: bool,
+    page_unique_number: usize,
+}
+
+impl DisplayablePage<DataShared, Permission, private::Token> for UiExampleVirtualMouse {
+    displayable_page_common!("Example Virtual Mouse", &[], private::Token);
+
+    fn show(&mut self, ui: &mut Ui, _data_shared: &mut DataShared) {}
+}
 
 fn main() -> std::io::Result<()> {
     let mut device = VirtualDevice::builder()?

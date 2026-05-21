@@ -1,10 +1,26 @@
 // Create a virtual keyboard, just while this is running.
 // Generally this requires root.
 
+use crate::{DataShared, Permission, pages::private};
+use egui::Ui;
+use egui_pages::{DisplayablePage, displayable_page_common};
 use evdev::KeyEvent;
-use evdev::{uinput::VirtualDevice, AttributeSet, EventType, InputEvent, KeyCode};
+use evdev::{AttributeSet, EventType, InputEvent, KeyCode, uinput::VirtualDevice};
 use std::thread::sleep;
 use std::time::Duration;
+
+#[derive(Debug, serde::Serialize, serde::Deserialize, Default)]
+#[serde(default)]
+pub struct UiExampleVirtualKeyboard {
+    is_open: bool,
+    page_unique_number: usize,
+}
+
+impl DisplayablePage<DataShared, Permission, private::Token> for UiExampleVirtualKeyboard {
+    displayable_page_common!("Example Virtual Keyboard", &[], private::Token);
+
+    fn show(&mut self, ui: &mut Ui, _data_shared: &mut DataShared) {}
+}
 
 fn main() -> std::io::Result<()> {
     let mut keys = AttributeSet::<KeyCode>::new();
@@ -33,8 +49,8 @@ fn main() -> std::io::Result<()> {
         println!("Pressed.");
         sleep(Duration::from_secs(2));
 
-        // alternatively we can create a InputEvent, which will be any variant of InputEvent
-        // depending on the type_ value
+        // alternatively we can create a InputEvent, which will be any variant of
+        // InputEvent depending on the type_ value
         let up_event = InputEvent::new(EventType::KEY.0, code, 0);
         device.emit(&[up_event]).unwrap();
         println!("Released.");

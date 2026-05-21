@@ -5,19 +5,25 @@ use strum::{EnumIter, IntoEnumIterator as _};
 pub use self::{
     about::UiAbout, egui_settings::UiEguiSettings, log_viewer::UiLogViewer, sample::UiSample,
 };
-use crate::{DataShared, Permission};
+use crate::{
+    DataShared, Permission,
+    pages::{
+        example_blink_keyboard_leds::UiExampleBlinkKeyboardLeds,
+        example_evtest_tokio::UiExampleEvtestTokio,
+        example_virtual_keyboard::UiExampleVirtualKeyboard,
+        example_virtual_mouse::UiExampleVirtualMouse,
+    },
+};
 mod about;
 mod egui_settings;
 mod example_blink_keyboard_leds;
-mod example_evtest;
-mod example_evtest_nonblocking;
 mod example_evtest_tokio;
-mod example_force_feedback;
-mod example_virtual_ff;
-mod example_virtual_joystick;
+// mod example_force_feedback;
+// mod example_virtual_ff;
+// mod example_virtual_joystick;
 mod example_virtual_keyboard;
 mod example_virtual_mouse;
-mod example_virtual_touch_screen;
+// mod example_virtual_touch_screen;
 mod log_viewer;
 mod pick_device;
 mod sample;
@@ -38,6 +44,14 @@ pub enum UiPage {
     EguiSetting(UiEguiSettings),
     About(UiAbout),
     LogViewer(UiLogViewer),
+    ExampleBlinkKeyboardLeds(UiExampleBlinkKeyboardLeds),
+    ExampleEvtestTokio(UiExampleEvtestTokio),
+    // ExampleForceFeedback(UiExampleForceFeedback),
+    // ExampleVirtualFf(UiExampleVirtualFf),
+    // ExampleVirtualJoystick(UiExampleVirtualJoystick),
+    ExampleVirtualKeyboard(UiExampleVirtualKeyboard),
+    ExampleVirtualMouse(UiExampleVirtualMouse),
+    // ExampleVirtualTouchScreen(UiExampleVirtualTouchScreen),
 }
 
 impl egui_helpers::RemovableItem for UiPage {
@@ -65,6 +79,10 @@ macro_rules! do_on_ui_page {
             Self::EguiSetting($page) => $body,
             Self::About($page) => $body,
             Self::LogViewer($page) => $body,
+            Self::ExampleBlinkKeyboardLeds($page) => $body,
+            Self::ExampleEvtestTokio($page) => $body,
+            Self::ExampleVirtualKeyboard($page) => $body,
+            Self::ExampleVirtualMouse($page) => $body,
         }
     };
 }
@@ -81,6 +99,18 @@ impl PageContainer<DataShared, Permission, private::Token> for UiPage {
             Self::LogViewer(_) => {
                 Self::LogViewer(UiLogViewer::new_page(page_unique_number).and_open_page())
             }
+            Self::ExampleBlinkKeyboardLeds(_) => Self::ExampleBlinkKeyboardLeds(
+                UiExampleBlinkKeyboardLeds::new_page(page_unique_number).and_open_page(),
+            ),
+            Self::ExampleEvtestTokio(_) => Self::ExampleEvtestTokio(
+                UiExampleEvtestTokio::new_page(page_unique_number).and_open_page(),
+            ),
+            Self::ExampleVirtualKeyboard(_) => Self::ExampleVirtualKeyboard(
+                UiExampleVirtualKeyboard::new_page(page_unique_number).and_open_page(),
+            ),
+            Self::ExampleVirtualMouse(_) => Self::ExampleVirtualMouse(
+                UiExampleVirtualMouse::new_page(page_unique_number).and_open_page(),
+            ),
         }
     }
 
@@ -93,6 +123,18 @@ impl PageContainer<DataShared, Permission, private::Token> for UiPage {
                     Self::EguiSetting(_) => Self::EguiSetting(UiEguiSettings::default()),
                     Self::About(_) => Self::About(UiAbout::default()),
                     Self::LogViewer(_) => Self::LogViewer(UiLogViewer::default()),
+                    Self::ExampleBlinkKeyboardLeds(_) => {
+                        Self::ExampleBlinkKeyboardLeds(UiExampleBlinkKeyboardLeds::default())
+                    }
+                    Self::ExampleEvtestTokio(_) => {
+                        Self::ExampleEvtestTokio(UiExampleEvtestTokio::default())
+                    }
+                    Self::ExampleVirtualKeyboard(_) => {
+                        Self::ExampleVirtualKeyboard(UiExampleVirtualKeyboard::default())
+                    }
+                    Self::ExampleVirtualMouse(_) => {
+                        Self::ExampleVirtualMouse(UiExampleVirtualMouse::default())
+                    }
                 });
             }
         }

@@ -1,10 +1,26 @@
 // Create a virtual force feedback device, just while this is running.
 
+use crate::{DataShared, Permission, pages::private};
+use egui::Ui;
+use egui_pages::{DisplayablePage, displayable_page_common};
 use evdev::{
-    uinput::VirtualDevice, AttributeSet, EventSummary, FFEffectCode, FFStatusCode, InputEvent,
-    UInputCode,
+    AttributeSet, EventSummary, FFEffectCode, FFStatusCode, InputEvent, UInputCode,
+    uinput::VirtualDevice,
 };
 use std::collections::BTreeSet;
+
+#[derive(Debug, serde::Serialize, serde::Deserialize, Default)]
+#[serde(default)]
+pub struct UiAbout {
+    is_open: bool,
+    page_unique_number: usize,
+}
+
+impl DisplayablePage<DataShared, Permission, private::Token> for UiAbout {
+    displayable_page_common!("About", &[], private::Token);
+
+    fn show(&mut self, ui: &mut Ui, _data_shared: &mut DataShared) {}
+}
 
 fn main() -> std::io::Result<()> {
     let mut device = VirtualDevice::builder()?
